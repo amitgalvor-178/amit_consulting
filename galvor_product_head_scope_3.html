@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scope of Engagement — Product Consultant & Head</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f7f4ef;
+    --accent: #c8511a;
+    --accent-light: #f0e0d4;
+    --rule: #d8d2c8;
+    --muted: #6b6560;
+    --tag-bg: #ebe6df;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── DOC HEADER ── */
+  .doc-header {
+    border-bottom: 1px solid var(--rule);
+    padding: 64px 80px 48px;
+  }
+
+  .doc-header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .doc-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .doc-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .doc-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .doc-subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .doc-header { padding: 48px 28px 36px; }
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 80px;
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 56px 28px; }
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 80px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 20px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  /* ── PROSE ── */
+  p {
+    margin-bottom: 16px;
+    color: #2a2722;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 24px;
+  }
+
+  .callout p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3a2215;
+  }
+
+  /* ── METRICS GRID ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .metric-card {
+    background: var(--paper);
+    padding: 24px 20px;
+  }
+
+  .metric-card .metric-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .metric-card .metric-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .metric-card .metric-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── RESPONSIBILITY LIST ── */
+  .resp-block {
+    margin-bottom: 32px;
+  }
+
+  .resp-block-title {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .resp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .resp-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #2a2722;
+  }
+
+  .resp-list li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+  }
+
+  /* ── COLLAB TABLE ── */
+  .collab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .collab-table thead th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 0 16px 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .collab-table tbody td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--tag-bg);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .collab-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .collab-table td:first-child {
+    font-weight: 500;
+    min-width: 160px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .tag.accent {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  /* ── SCOPE SPLIT ── */
+  .scope-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 640px) {
+    .scope-split { grid-template-columns: 1fr; }
+  }
+
+  .scope-col {
+    background: var(--paper);
+    padding: 28px 24px;
+  }
+
+  .scope-col-title {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .scope-col-title.will { color: #2d6a3f; }
+  .scope-col-title.wont { color: #a0280d; }
+
+  .scope-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .scope-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #2a2722;
+  }
+
+  .scope-list.will li::before {
+    content: '✓';
+    color: #2d6a3f;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .scope-list.wont li::before {
+    content: '✕';
+    color: #a0280d;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .scope-list li .note {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 700px) {
+    footer { padding: 24px 28px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="doc-header">
+  <div class="doc-header-inner">
+    <div class="doc-eyebrow">Galvor AI · Internal Document · Confidential</div>
+    <h1 class="doc-title">Consultant — <em>Product</em></h1>
+    <p class="doc-subtitle">Scope of engagement, responsibilities, and operating principles · August – December 2026</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- SECTION 1: SUCCESS METRICS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Success Metrics for the Company</h2>
+    </div>
+    <p>These are the outcomes this role ultimately serves — the definition of winning for Galvor AI during the August–December 2026 engagement window. Product decisions should be evaluated against how directly they move these needles.</p>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Design Partners</div>
+        <div class="metric-value">3+ Active Partners</div>
+        <div class="metric-desc">Onboarded, actively using product, and providing structured feedback by end of engagement.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Product Roadmap</div>
+        <div class="metric-value">Live & Versioned</div>
+        <div class="metric-desc">A maintained roadmap with clear ownership that engineering can execute against without repeated clarification.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Discovery Pipeline</div>
+        <div class="metric-value">Repeatable System</div>
+        <div class="metric-desc">A discovery-to-spec pipeline in place — from partner insight to engineering brief — as a replicable process.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Feedback Loops</div>
+        <div class="metric-value">Closed Loops</div>
+        <div class="metric-desc">Documented feedback cycles with traceable product changes tied to partner inputs — no black holes.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Product-Market Fit Signal</div>
+        <div class="metric-value">Early Signal Captured</div>
+        <div class="metric-desc">Clear qualitative signals (and where possible, quantitative) on which product bets are resonating.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: NATURE & SPIRIT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Nature & Spirit of Engagement</h2>
+    </div>
+
+    <div class="callout">
+      <p>This is not a standard consulting arrangement. As a co-founder with existing equity in Galvor AI, this engagement is structured around shared upside — below-market rates in exchange for long-term alignment. The incentive is not hourly output. It is the outcome.</p>
+    </div>
+
+    <ul class="resp-list">
+      <li>Operating with a founder's orientation — commercial viability, long-term defensibility, and resource constraints are always in frame. No "client" dynamic exists here.</li>
+      <li>Act as the translation layer between design partners and Engineering — converting real-world pain points into problem statements and specs that engineering can act on directly.</li>
+      <li>Where needed, bridge Sales and Engineering as well — ensuring what Sales discovers or commits to is grounded in product reality, and that Engineering understands the commercial context behind what's being built.</li>
+      <li>Five-month engagement (August – December 2026), with continuity and scope evaluated based on outcomes.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3: ROLES & RESPONSIBILITIES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Roles & Responsibilities</h2>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Pre-Sales Discovery & Solutioning <span class="tag accent">Design Partners</span></div>
+      <ul class="resp-list">
+        <li>Participate in pre-sales conversations with prospective design partners — helping Sales articulate product capabilities accurately and contextually.</li>
+        <li>Run structured discovery with prospects to surface their core pain points, workflows, and expectations before any commitment is made.</li>
+        <li>Co-develop solution narratives with Sales — framing how Galvor's product addresses the prospect's specific problem, grounded in what's real and buildable.</li>
+        <li>Flag misalignments early — where a prospect's expectations exceed current product reality, surface that gap before it becomes a delivery problem.</li>
+      </ul>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Design Partner Onboarding <span class="tag">Product Partners Only — Not Agency Clients</span></div>
+      <ul class="resp-list">
+        <li>Onboarding execution is not owned here — this role contributes at the substance layer, not the process layer.</li>
+        <li>Define and align on success metrics with each new design partner — what does a good outcome look like for them, and how does that translate into product terms.</li>
+        <li>Surface and document the partner's core problems early — before any build begins — so Engineering is aligned to the right problems from day one, not retrofitted later.</li>
+        <li>Ensure internal engineering teams have the context they need: partner goals, constraints, and success criteria — not just a feature list.</li>
+      </ul>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Problem Discovery & Research</div>
+      <ul class="resp-list">
+        <li>Conduct structured discovery sessions with design partners — jobs-to-be-done interviews, workflow audits, pain mapping.</li>
+        <li>Synthesize qualitative inputs into clearly articulated problem statements.</li>
+        <li>Identify which problems are partner-specific vs. indicative of a broader product opportunity.</li>
+        <li>Maintain a living repository of discovered problems, ranked by frequency, severity, and strategic fit.</li>
+      </ul>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Product Roadmap & Prioritization</div>
+      <ul class="resp-list">
+        <li>Translate discovery outputs into a prioritized product backlog.</li>
+        <li>Own the roadmap — quarterly themes, monthly milestones, sprint alignment.</li>
+        <li>Make and communicate prioritization tradeoffs clearly — build vs. defer vs. discard.</li>
+        <li>Present roadmap updates to internal stakeholders and design partners on a defined cadence.</li>
+      </ul>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Engineering Solutioning & Specs</div>
+      <ul class="resp-list">
+        <li>Work directly with engineering to co-define solutions — not just hand over requirements.</li>
+        <li>Write clear, scoped product briefs: problem context, proposed solution, edge cases, success criteria.</li>
+        <li>Participate in technical design discussions to ensure feasibility constraints are baked in early.</li>
+        <li>Own scope decisions during build — what gets cut, what ships, what moves.</li>
+      </ul>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Feedback Loops & Iteration</div>
+      <ul class="resp-list">
+        <li>Design and run structured feedback cycles with design partners post-launch (Week 1, Week 4, Quarter Review).</li>
+        <li>Distinguish signal from noise — identify what warrants iteration vs. what reflects adoption lag.</li>
+        <li>Close the loop with partners by communicating what was heard, what's being actioned, and what isn't — and why.</li>
+        <li>Feed learnings back into the discovery repository and roadmap.</li>
+      </ul>
+    </div>
+
+    <div class="resp-block">
+      <div class="resp-block-title">Product Input to Marketing & Sales <span class="tag accent">Subject Matter Only</span></div>
+      <ul class="resp-list">
+        <li>Provide subject matter expertise to Marketing and Sales — helping articulate what the product does, how it's differentiated, and what problems it solves.</li>
+        <li>Input on messaging, positioning language, and product narrative — not execution of campaigns or sales calls.</li>
+        <li>Advisory on pricing and GTM strategy where grounded in structured market research, competitive benchmarking, or direct design partner feedback.</li>
+        <li>Opinion without evidence is not the currency here — all advisory input is research-backed.</li>
+      </ul>
+    </div>
+
+    <br>
+    <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">Collaboration interfaces across the engagement period:</p>
+
+    <table class="collab-table">
+      <thead>
+        <tr>
+          <th>Function</th>
+          <th>Nature of Interaction</th>
+          <th>Cadence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Engineering</td>
+          <td>Solutioning, spec reviews, scope decisions</td>
+          <td><span class="tag">As needed / Daily</span></td>
+        </tr>
+        <tr>
+          <td>Design Partners</td>
+          <td>Discovery sessions, demos, feedback cycles</td>
+          <td><span class="tag">Weekly</span></td>
+        </tr>
+        <tr>
+          <td>Galvor Leadership</td>
+          <td>Roadmap reviews, strategic alignment</td>
+          <td><span class="tag">Biweekly</span></td>
+        </tr>
+        <tr>
+          <td>Marketing & Sales</td>
+          <td>Product narrative, positioning input — SME only, no execution</td>
+          <td><span class="tag">Ad hoc</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 4: SCOPE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Scope of Engagement</h2>
+    </div>
+
+    <div class="scope-split">
+      <div class="scope-col">
+        <div class="scope-col-title will">What I Will Do</div>
+        <ul class="scope-list will">
+          <li>Pre-sales discovery & solutioning with prospective design partners</li>
+          <li>
+            Design partner onboarding input
+            <span class="note">Success metrics, problem alignment, and engineering context — not process execution. Product partners only, not agency clients.</span>
+          </li>
+          <li>Problem discovery and synthesis with design partners</li>
+          <li>Product roadmap ownership and prioritization</li>
+          <li>Engineering solutioning and product brief writing</li>
+          <li>Post-launch feedback loops and iteration cycles</li>
+          <li>
+            Advisory on pricing & GTM
+            <span class="note">Only where grounded in market research or partner feedback.</span>
+          </li>
+          <li>
+            Subject matter input to Marketing & Sales
+            <span class="note">Positioning, messaging, product narrative — not execution.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="scope-col">
+        <div class="scope-col-title wont">What I Will Not Do</div>
+        <ul class="scope-list wont">
+          <li>
+            Act as a traditional Product Manager
+            <span class="note">No rigid sprint ceremonies, detailed feature-level scoping docs, or structured backlog grooming. Built for early-stage fluidity.</span>
+          </li>
+          <li>
+            Own delivery timelines
+            <span class="note">Engineering owns when things ship. This role defines what and why — not by when.</span>
+          </li>
+          <li>
+            Handle Agency Operations
+            <span class="note">Client servicing, campaign delivery, creator management, and influencer ops sit entirely outside this scope.</span>
+          </li>
+          <li>
+            Make business-level pricing or GTM decisions
+            <span class="note">These are leadership calls. This role advises, informed by research — it does not decide.</span>
+          </li>
+          <li>
+            Execute Marketing or Sales activities
+            <span class="note">Input is available. Execution is not.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Galvor AI · Internal Document · Confidential</span>
+  <span>August – December 2026</span>
+</footer>
+
+</body>
+</html>
